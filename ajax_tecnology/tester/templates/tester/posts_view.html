@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<hr width="100%" style="background-color: black;">
+
+{% for post in posts %}
+
+<div>
+    <p>Название {{ post.title }}</p>
+    <p>Описание {{ post.description }}</p>
+    <p>лайки <span id="value-{{ post.id }}">{{ post.likes }}</span></p>
+
+    <p><button class="update-button" id="like-{{ post.id }}">Нравится</button></p>
+    <p><button class="update-button" id="dislike-{{ post.id }}">не нравится</button></p>
+</div>
+
+<hr width="100%" style="background-color: black;">
+
+{% endfor %}
+
+{% endblock %}
+
+{% block js %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+<script>
+    $('.update-button').on('click', function(event) {
+
+        const [operation, id] = event.target.id.split('-');
+
+        $.ajax({
+            url: "{% url 'update' %}",
+            data: {
+                operation,
+                id
+            },
+            headers: {
+                'X-CSRFToken': Cookies.get('csrftoken'),
+            },
+            method: 'POST',
+            success: function( result ) {
+                $(`#value-${id}`).html(result);
+            },
+            error: function (error) {
+                console.log('error', error)
+            }
+
+        });
+    });
+</script>
+
+{% endblock %}

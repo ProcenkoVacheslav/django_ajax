@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/change_profile_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="wrapper">
+    <div class="login-form">
+        <div class="title-block">
+            <p>Изменить профиль</p>
+            <a href="{% url 'users:profile' %}">Назад</a>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="input-wrapper">
+                {{ form.username }}
+                <label class="text-wraper">никнэйм</label>
+            </div>
+
+            <div class="input-wrapper">
+                {{ form.first_name }}
+                <label class="text-wraper">имя</label>
+            </div>
+
+            <div class="input-wrapper">
+                {{ form.last_name }}
+                <label class="text-wraper">фамилия</label>
+            </div>
+
+            <input type="submit" class="login-butoon" value="Записать изменения">
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'users/js/set_avatar.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/login_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+ <div class="wrapper">
+    <div class="login-form">
+        <div class="title-block">
+            <p>Войти</p>
+            <a href="{% url 'users:register' %}">Регистрация</a>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="input-wrapper">
+                {{ form.username }}
+                <label class="text-wraper">никнэйм/почта</label>
+            </div>
+
+            <div class="input-wrapper">
+                {{ form.password }}
+                <label class="text-wraper">пароль</label>
+                <p class="password-reset-button"><a href="{% url 'users:password_reset' %}">Забыли пароль?</a></p>
+            </div>
+
+            <input type="submit" class="login-butoon" value="Войти">
+        </form>
+    </div>
+</div>
+
+{% endblock %}

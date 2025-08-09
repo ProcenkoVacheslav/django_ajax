@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/register_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="wrapper">
+    <div class="login-form">
+        <div class="title-block">
+            <p>Регистрация</p>
+            <a href="{% url 'users:login' %}">Уже есть акаунт</a>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <input type="submit" class="login-butoon" value="Зарегестрироваться">
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'users/js/set_avatar.js' %}"></script>
+
+{% endblock %}

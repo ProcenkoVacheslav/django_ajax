@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/error_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="error-block">
+    <div class="error-cod">
+        <p>404</p>
+    </div>
+    <div class="error-text">
+        <p>Страница не найдена. Либо вы перешли по неверной ссылке, либо эта страница больше не существует.</p>
+    </div>
+</div>
+
+{% endblock %}

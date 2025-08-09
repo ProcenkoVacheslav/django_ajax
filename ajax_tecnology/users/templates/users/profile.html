@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/profile_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-block">
+    <div class="profile">
+        <div class="title">
+            <p>Ваш профиль</p>
+        </div>
+        <div class="horisontal-line"><hr></div>
+        <div class="left-part">
+            <div class="image-block">
+                {% if avatar %}
+                    <img src="{{ avatar.avatar.url }}">
+                {% else %}
+                    <img src="{% static 'users/img/avatar.png' %}">
+                {% endif %}
+            </div>
+            <div class="buttons-block">
+                <a href="{% url 'users:change_profile' %}">Изменить профилль</a>
+                <a href="{% url 'users:change_password' %}">Изменить пароль</a>
+            </div>
+        </div>
+
+        <div class="vertical-line"></div>
+
+        <div class="datas">
+            <ul class="datas-name">
+                <li><p>Никнэйм</p></li>
+                <li><p>Имя</p></li>
+                <li><p>Фамилия</p></li>
+                <li><p>Почта</p></li>
+            </ul>
+
+            <ul class="data">
+                <li><p>{{ user.username }}</p></li>
+                <li><p>{{ user.first_name|default:"нет" }}</p></li>
+                <li><p>{{ user.last_name|default:"нет" }}</p></li>
+                <li><p>{{ user.email }}</p></li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'users/js/rotate_profile.js' %}"></script>
+
+{% endblock %}

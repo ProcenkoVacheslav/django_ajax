@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/error_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="error-block">
+    <div class="error-cod">
+        <p>400</p>
+    </div>
+    <div class="error-text">
+        <p>Неверный запрос. Какая-то форма была заполнена неверно(</p>
+    </div>
+</div>
+
+{% endblock %}

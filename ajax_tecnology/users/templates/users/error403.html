@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/error_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="error-block">
+    <div class="error-cod">
+        <p>403</p>
+    </div>
+    <div class="error-text">
+        <p>Доступ запрещён. Либо вы не авторизованы, либо у вас нет прав доступа к этой странице.</p>
+    </div>
+</div>
+
+{% endblock %}

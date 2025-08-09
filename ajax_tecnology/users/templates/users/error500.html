@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'users/css/error_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="error-block">
+    <div class="error-cod">
+        <p>500</p>
+    </div>
+    <div class="error-text">
+        <p>Произошла ошибка на стороне сервера.</p>
+    </div>
+</div>
+
+{% endblock %}
